@@ -164,7 +164,7 @@ def getproductdetails():
 import requests
 import datetime
 import base64
-from requests.auth import HTTPBasicAuth
+from requests.auth import HTTPBasicAuth     #authenticate user
 
 @app.route('/api/mpesa_payment', methods=['POST'])
 def mpesa_payment():
@@ -178,7 +178,7 @@ def mpesa_payment():
           consumer_secret = "amFbAoUByPV2rM5A"
 
           # Authenticate Yourself using above credentials to Safaricom Services, and Bearer Token this is used by safaricom for security identification purposes - Your are given Access
-          api_URL = "https://sandbox.safaricom.co.ke/oauth/v1/generate?grant_type=client_credentials" # AUTH URL
+          api_URL = "https://sandbox.safaricom.co.ke/oauth/v1/generate?grant_type=client_credentials" # AUTH URL the user
           # Provide your consumer_key and consumer_secret
           response = requests.get(api_URL, auth=HTTPBasicAuth(consumer_key, consumer_secret))
           # Get response as Dictionary
@@ -203,11 +203,11 @@ def mpesa_payment():
           "Password":password,
           "Timestamp": timestamp,
           "TransactionType": "CustomerPayBillOnline",
-          "Amount": '1', # use 1 when testing
+          "Amount": 'amount', # use 1 when testing
           "PartyA": phone, # change to your number
           "PartyB": "174379",
           "PhoneNumber": phone,
-          "CallBackURL": "https://coding.co.ke/api/confirm.php",
+          "CallBackURL": "https://coding.co.ke/api/confirm.php", #mtu akimake payment inakuja apo
           "AccountReference": " chui SokoGarden Online",
           "TransactionDesc": "Payments for Products"
           }
